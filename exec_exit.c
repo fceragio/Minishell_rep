@@ -6,7 +6,7 @@
 /*   By: federico <federico@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/06 15:51:04 by federico          #+#    #+#             */
-/*   Updated: 2025/08/19 19:19:36 by federico         ###   ########.fr       */
+/*   Updated: 2025/08/24 21:27:36 by federico         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,8 @@
 void	exec_exit(int *spare_stdout, int *spare_stdin,
 			t_tree *node, t_program *shell)
 {
-	printf("exit\n");
+	if (shell->pipe == 0)
+		write(2, "exit\n", 5);
 	if (node->cmd_args[1] == NULL)
 	{
 		restore_streams(*spare_stdout, *spare_stdin, shell);

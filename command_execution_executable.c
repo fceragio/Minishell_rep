@@ -6,7 +6,7 @@
 /*   By: federico <federico@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/10 18:48:52 by federico          #+#    #+#             */
-/*   Updated: 2025/08/19 19:07:25 by federico         ###   ########.fr       */
+/*   Updated: 2025/08/24 20:35:54 by federico         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,10 +86,11 @@ static void	executable_exit(t_program *shell)
 	if (WIFSIGNALED(wstatus))
 	{
 		sig = WTERMSIG(wstatus);
+		g_sig = sig;
 		shell->exit_status = 128 + sig;
-		if (sig == SIGQUIT && shell->pipe == 0)
-			write(STDERR_FILENO, "Quit (core dumped)\n", 20);
-		else if (sig == SIGINT && shell->pipe == 0)
+		if (sig == SIGQUIT && shell->pipe <= 1)
+			write(STDERR_FILENO, "quit\n", 5);
+		else if (sig == SIGINT && shell->pipe <= 1)
 			write(STDERR_FILENO, "\n", 1);
 	}
 	else if (WIFEXITED(wstatus))

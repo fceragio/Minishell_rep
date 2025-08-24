@@ -6,7 +6,7 @@
 /*   By: federico <federico@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 17:08:09 by federico          #+#    #+#             */
-/*   Updated: 2025/08/19 19:12:17 by federico         ###   ########.fr       */
+/*   Updated: 2025/08/24 17:44:01 by federico         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	pipe_sig_handler(int s_num)
 void	pipe_sig_init(struct sigaction *sa, struct sigaction *old)
 {
 	(void)old;
-	sa->sa_handler = pipe_sig_handler;
+	sa->sa_handler = SIG_IGN;
 	sigemptyset(&sa->sa_mask);
 	sa->sa_flags = 0;
 	if (sigaction(SIGINT, sa, NULL) == -1)
